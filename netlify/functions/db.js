@@ -22,6 +22,23 @@ export function err(status, message) {
   return e;
 }
 
+// Postgres unique-violation (23505) surfaces differently per driver:
+// node-postgres and the Neon HTTP driver set e.code, but a gateway in
+// front may mask it, so match the code, the constraint name, and the
+// message text (including a nested cause).
+export function isUniqueViolation(e) {
+  if (!e) return false;
+  const msg =
+    String(e.message || '') + ' ' + String((e.cause && e.cause.message) || '');
+  return (
+    e.code === '23505' ||
+    /23505/.test(msg) ||
+    /duplicate key/i.test(msg) ||
+    /unique constraint/i.test(msg) ||
+    (typeof e.constraint === 'string' && /pkey|_key$/i.test(e.constraint))
+  );
+}
+
 export function jsonResponse(body, status = 200) {
   return new Response(JSON.stringify(body), {
     status,
@@ -133,7 +150,7 @@ const realClient = {
         const rows = await db.sql`INSERT INTO recaps (id, owner_name) VALUES (${id}, ${input.owner_name.trim()}) RETURNING id, owner_name, created_at`;
         return toRecap(rows[0]);
       } catch (e) {
-        if (e && (e.code === '23505' || /duplicate key/i.test(String(e.message || '')))) continue;
+        if (isUniqueViolation(e)) continue;
         throw e;
       }
     }
