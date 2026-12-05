@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yearbook: Your 2026, bound in one page</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <h1>Yearbook</h1>
+    <p class="tagline">Your 2026, bound in one page.</p>
+    <p class="sub">Collect the moments that made your year, then share the whole story with one link.</p>
+  </header>
+
+  <main>
+    <section class="card" id="start-screen">
+      <h2>Start your 2026 recap</h2>
+      <form id="create-form">
+        <label>
+          Your name
+          <input type="text" id="create-name" required minlength="1" maxlength="40" placeholder="e.g. Alex">
+        </label>
+        <button type="submit">Create my recap</button>
+      </form>
+      <div class="divider"><span>or open a recap</span></div>
+      <form id="open-form">
+        <label>
+          Recap link or id
+          <input type="text" id="open-id" required placeholder="e.g. k7m2qx9p or the full share link">
+        </label>
+        <button type="submit">Open recap</button>
+      </form>
+      <div id="start-message" class="result" aria-live="polite"></div>
+    </section>
+
+    <section id="recap-view" hidden>
+      <div class="card">
+        <h2 id="recap-title">Your 2026</h2>
+        <p id="recap-stats" class="stats" aria-live="polite"></p>
+        <p id="recap-categories" class="categories"></p>
+        <label class="share-label">
+          Share link
+          <span class="share-row">
+            <input type="text" id="share-link" readonly>
+            <button type="button" id="copy-btn">Copy</button>
+          </span>
+        </label>
+        <p><button type="button" id="back-btn" class="link-btn">Start a different recap</button></p>
+      </div>
+
+      <div class="card" id="add-moment-card">
+        <h2>Add a moment</h2>
+        <form id="moment-form">
+          <label>
+            Title
+            <input type="text" id="moment-title" required minlength="1" maxlength="120" placeholder="e.g. Hiked Mount Rinjani">
+          </label>
+          <label>
+            Month
+            <select id="moment-month"></select>
+          </label>
+          <label>
+            Category
+            <select id="moment-category">
+              <option>Travel</option>
+              <option>Work</option>
+              <option>Family</option>
+              <option>Health</option>
+              <option>Fun</option>
+              <option>Learning</option>
+            </select>
+          </label>
+          <label>
+            Note (optional)
+            <input type="text" id="moment-note" maxlength="500" placeholder="e.g. Three days, two summits, one unforgettable sunrise">
+          </label>
+          <button type="submit">Add moment</button>
+        </form>
+        <div id="moment-message" class="result" aria-live="polite"></div>
+      </div>
+
+      <div id="timeline"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Recaps are shared by link. Anyone with the link can read the story; only the creator can add moments.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
